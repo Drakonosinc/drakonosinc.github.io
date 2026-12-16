@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="Drakonosinc Dragon Crest">
+  <!-- Midnight shield backdrop -->
+  <rect x="1" y="1" width="14" height="14" rx="2" fill="#070b14"/>
+  <rect x="1" y="1" width="14" height="1" fill="#253454"/>
+  <rect x="1" y="14" width="14" height="1" fill="#18233a"/>
+  <!-- Pixel Dragon Crest (Torch Gold & Ember Crimson) -->
+  <!-- Horns -->
+  <rect x="5" y="2" width="1" height="2" fill="#fcd34d"/>
+  <rect x="10" y="2" width="1" height="2" fill="#fcd34d"/>
+  <rect x="4" y="3" width="1" height="1" fill="#f59e0b"/>
+  <rect x="11" y="3" width="1" height="1" fill="#f59e0b"/>
+  <!-- Crown / Head -->
+  <rect x="5" y="4" width="6" height="1" fill="#fbbf24"/>
+  <rect x="4" y="5" width="8" height="2" fill="#f59e0b"/>
+  <rect x="3" y="6" width="1" height="2" fill="#d97706"/>
+  <rect x="12" y="6" width="1" height="2" fill="#d97706"/>
+  <!-- Glowing Crimson Eyes -->
+  <rect x="5" y="6" width="2" height="1" fill="#e11d48"/>
+  <rect x="9" y="6" width="2" height="1" fill="#e11d48"/>
+  <rect x="6" y="6" width="1" height="1" fill="#fda4af"/>
+  <rect x="9" y="6" width="1" height="1" fill="#fda4af"/>
+  <!-- Snout & Jaw -->
+  <rect x="5" y="7" width="6" height="2" fill="#fbbf24"/>
+  <rect x="6" y="9" width="4" height="2" fill="#f59e0b"/>
+  <!-- Neck & Wing Tips -->
+  <rect x="2" y="8" width="2" height="3" fill="#d97706"/>
+  <rect x="12" y="8" width="2" height="3" fill="#d97706"/>
+  <rect x="3" y="11" width="2" height="1" fill="#f59e0b"/>
+  <rect x="11" y="11" width="2" height="1" fill="#f59e0b"/>
+  <!-- Flame / Ember Core -->
+  <rect x="7" y="11" width="2" height="2" fill="#e11d48"/>
+  <rect x="7" y="12" width="2" height="1" fill="#fbbf24"/>
+  <rect x="6" y="13" width="4" height="1" fill="#b45309"/>
+</svg>

@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import AssetDetailPage from '../../components/AssetDetailPage.astro';
+
+export async function getStaticPaths() {
+  const assets = await getCollection('unityAssets');
+  return assets.map((asset) => ({
+    params: { slug: asset.data.slug },
+    props: { asset },
+  }));
+}
+
+const { asset } = Astro.props;
+---
+
+<AssetDetailPage asset={asset} locale="en" />

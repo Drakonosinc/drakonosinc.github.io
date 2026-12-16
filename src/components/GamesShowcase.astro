@@ -1,0 +1,110 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import GameCard from './GameCard.astro';
+import { getDictionary, type Locale } from '../i18n';
+
+interface Props {
+  games: CollectionEntry<'games'>[];
+  locale: Locale;
+}
+
+const { games, locale } = Astro.props;
+const t = getDictionary(locale);
+const sortedGames = [...games].sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="games" aria-labelledby="games-heading" class="scroll-mt-20 py-14 sm:py-18">
+  <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <div class="max-w-2xl">
+        <h2 id="games-heading" class="font-pixel text-3xl font-bold tracking-tight text-mist-100 sm:text-4xl">
+          {t.games.heading}
+        </h2>
+        <p class="mt-2.5 text-base text-mist-300">
+          {t.games.subheading}
+        </p>
+      </div>
+
+      <div
+        role="group"
+        aria-label={t.games.detail.platformsLabel}
+        class="inline-flex self-start rounded-lg border border-white/15 bg-night-900/90 p-1"
+      >
+        <button
+          type="button"
+          data-filter="all"
+          aria-pressed="true"
+          class="games-filter-btn min-h-10 rounded-md px-3.5 py-1.5 font-pixel text-sm font-semibold text-mist-300 transition-colors hover:bg-white/5 hover:text-mist-100 aria-pressed:bg-torch-500 aria-pressed:text-night-950 aria-pressed:hover:bg-torch-400 aria-pressed:hover:text-night-950"
+        >
+          {t.games.filters.all}
+        </button>
+        <button
+          type="button"
+          data-filter="mobile"
+          aria-pressed="false"
+          class="games-filter-btn min-h-10 rounded-md px-3.5 py-1.5 font-pixel text-sm font-semibold text-mist-300 transition-colors hover:bg-white/5 hover:text-mist-100 aria-pressed:bg-torch-500 aria-pressed:text-night-950 aria-pressed:hover:bg-torch-400 aria-pressed:hover:text-night-950"
+        >
+          {t.games.filters.mobile}
+        </button>
+        <button
+          type="button"
+          data-filter="pc"
+          aria-pressed="false"
+          class="games-filter-btn min-h-10 rounded-md px-3.5 py-1.5 font-pixel text-sm font-semibold text-mist-300 transition-colors hover:bg-white/5 hover:text-mist-100 aria-pressed:bg-torch-500 aria-pressed:text-night-950 aria-pressed:hover:bg-torch-400 aria-pressed:hover:text-night-950"
+        >
+          {t.games.filters.pc}
+        </button>
+      </div>
+    </div>
+
+    <ul id="games-grid" class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2">
+      {sortedGames.map((game) => <GameCard game={game} locale={locale} />)}
+    </ul>
+
+    <div
+      id="games-empty-pc"
+      hidden
+      class="pixel-frame mt-8 rounded-xl px-6 py-10 text-center"
+    >
+      <p class="font-pixel text-xl font-bold text-torch-300">{t.games.emptyPcTitle}</p>
+      <p class="mx-auto mt-2 max-w-xl text-sm text-mist-300">{t.games.emptyPcBody}</p>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const buttons = document.querySelectorAll('.games-filter-btn[data-filter]');
+    const cards = document.querySelectorAll('.game-card-item[data-platforms]');
+    const emptyPc = document.getElementById('games-empty-pc');
+    if (!buttons.length || !cards.length) return;
+
+    function applyFilter(filter) {
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const platforms = (card.dataset.platforms || '').split(/\s+/);
+        const matches = filter === 'all' || platforms.includes(filter);
+        card.hidden = !matches;
+        card.classList.toggle('hidden', !matches);
+        card.classList.toggle('flex', matches);
+        if (matches) visibleCount += 1;
+      });
+
+      if (emptyPc) {
+        emptyPc.hidden = visibleCount > 0;
+      }
+
+      buttons.forEach((btn) => {
+        const active = btn.dataset.filter === filter;
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.dataset.filter || 'all');
+      });
+    });
+  })();
+</script>

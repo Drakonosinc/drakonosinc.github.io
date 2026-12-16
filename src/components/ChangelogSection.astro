@@ -1,0 +1,50 @@
+---
+import type { Locale } from '../i18n';
+
+interface ChangelogEntry {
+  version: string;
+  date: string;
+  notes: Record<Locale, string[]>;
+}
+
+interface Props {
+  title: string;
+  entries: ChangelogEntry[];
+  locale: Locale;
+}
+
+const { title, entries, locale } = Astro.props;
+---
+
+{
+  entries.length > 0 && (
+    <section aria-labelledby="changelog-heading">
+      <h2 id="changelog-heading" class="font-pixel text-2xl font-bold text-mist-100">
+        {title}
+      </h2>
+
+      <div class="mt-4 space-y-3">
+        {entries.map((entry, idx) => (
+          <details open={idx === 0} class="pixel-frame group rounded-xl">
+            <summary class="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3.5 font-pixel text-base font-semibold text-mist-100 hover:text-torch-300">
+              <span>{entry.version}</span>
+              <span class="flex items-center gap-3 text-xs font-normal text-mist-400">
+                <span>{entry.date}</span>
+                <span aria-hidden="true" class="transition-transform group-open:rotate-180">
+                  &#9662;
+                </span>
+              </span>
+            </summary>
+            <div class="border-t border-white/10 px-5 py-4">
+              <ul class="list-disc space-y-1.5 pl-5 text-sm text-mist-300">
+                {entry.notes[locale].map((note) => (
+                  <li>{note}</li>
+                ))}
+              </ul>
+            </div>
+          </details>
+        ))}
+      </div>
+    </section>
+  )
+}

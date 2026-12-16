@@ -1,0 +1,74 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getDictionary, localePath, type Locale } from '../i18n';
+
+interface Props {
+  assets: CollectionEntry<'unityAssets'>[];
+  locale: Locale;
+}
+
+const { assets, locale } = Astro.props;
+const t = getDictionary(locale);
+const assetsHref = localePath(locale, '/assets/');
+const sortedAssets = [...assets].sort((a, b) => a.data.order - b.data.order);
+---
+
+<section aria-labelledby="unity-assets-heading" class="py-8">
+  <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
+    <div class="pixel-frame overflow-hidden rounded-2xl p-6 sm:p-8">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 rounded-full border border-torch-400/30 bg-night-950/80 px-3 py-1">
+            <span class="h-1.5 w-1.5 bg-torch-400" aria-hidden="true"></span>
+            <span class="font-pixel text-xs font-semibold tracking-wider text-torch-300 uppercase">
+              {t.assetsSection.badge}
+            </span>
+          </div>
+          <h2 id="unity-assets-heading" class="mt-3 font-pixel text-2xl font-bold text-mist-100 sm:text-3xl">
+            {t.assetsSection.heading}
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-mist-300 sm:text-base">
+            {t.assetsSection.body}
+          </p>
+        </div>
+
+        <div class="flex shrink-0 flex-col items-start gap-2 lg:items-end">
+          <span class="rounded border border-white/15 bg-night-950/80 px-2.5 py-1 font-pixel text-xs text-mist-300">
+            {t.assetsSection.comingSoonTag}
+          </span>
+          <a
+            href={assetsHref}
+            class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-torch-400/45 bg-night-950/90 px-4 py-2 font-pixel text-sm font-semibold text-torch-300 transition-colors hover:bg-torch-500 hover:text-night-950"
+          >
+            {t.assetsSection.cta}
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      {
+        sortedAssets.length > 0 && (
+          <ul class="mt-6 grid grid-cols-1 gap-4 border-t border-white/10 pt-6 sm:grid-cols-2 lg:grid-cols-3">
+            {sortedAssets.slice(0, 3).map((asset) => (
+              <li>
+                <a
+                  href={localePath(locale, `/assets/${asset.data.slug}/`)}
+                  class="flex h-full flex-col justify-between rounded-xl border border-white/10 bg-night-950/70 p-4 transition-colors hover:border-torch-400/45"
+                >
+                  <div>
+                    <span class="font-pixel text-xs text-torch-300">{asset.data.category[locale]}</span>
+                    <h3 class="mt-1 font-pixel text-lg font-bold text-mist-100">{asset.data.title}</h3>
+                    <p class="mt-1.5 text-xs text-mist-300">{asset.data.tagline[locale]}</p>
+                  </div>
+                  <span class="mt-3 text-xs font-medium text-mist-400">
+                    {t.assetsSection.unityVersion} {asset.data.unityVersion}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </div>
+</section>

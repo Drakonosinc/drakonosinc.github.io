@@ -1,0 +1,56 @@
+{
+  "slug": "sudoku",
+  "order": 3,
+  "featured": true,
+  "title": "Sudoku",
+  "platforms": ["android", "ios"],
+  "status": "coming-soon",
+  "accentColor": "#fbbf24",
+  "coverImage": "/images/games/sudoku-cover.png",
+  "tagline": {
+    "en": "Crisp classic 9x9 logic with smart notes and calm focus.",
+    "es": "Lógica clásica 9x9 nítida, con notas inteligentes y foco total."
+  },
+  "summary": {
+    "en": "Clean logic puzzle board with smart hints, pencil notes, balanced difficulty tiers, and customizable color themes.",
+    "es": "Tablero de lógica limpio con pistas inteligentes, notas de lápiz, múltiples dificultades y temas de color personalizables."
+  },
+  "description": {
+    "en": "Built for players who want pure Sudoku without noisy clutter. Enjoy verified single-solution puzzles from relaxing Easy boards to demanding Expert grids, complete with automatic candidate cleanup and streak tracking.",
+    "es": "Pensado para quienes buscan Sudoku puro sin ruido visual. Disfrutá tableros verificados de solución única desde nivel Fácil hasta Experto, con limpieza automática de notas y seguimiento de rachas."
+  },
+  "features": {
+    "en": [
+      "Four balanced difficulty tiers with verified unique solutions",
+      "Fast pencil notes mode with automatic candidate updates",
+      "Smart hint system that highlights logical next steps",
+      "Dark and light curated themes for comfortable reading",
+      "Auto-save in progress so you never lose a board"
+    ],
+    "es": [
+      "Cuatro niveles de dificultad equilibrados con solución única verificada",
+      "Modo de notas rápidas con actualización automática de candidatos",
+      "Sistema de pistas inteligentes para destrabar jugadas lógicas",
+      "Temas oscuros y claros cuidados para lectura prolongada",
+      "Guardado automático de la partida en curso"
+    ]
+  },
+  "storeLinks": {},
+  "screenshots": [],
+  "changelog": [
+    {
+      "version": "v1.0.0 — Pre-release",
+      "date": "2026-12",
+      "notes": {
+        "en": [
+          "Completed puzzle generator validation, pencil notes UX, and theme switcher.",
+          "Ready for final store packaging and submission."
+        ],
+        "es": [
+          "Validación del generador de tableros, notas de lápiz y selector de temas completos.",
+          "Listo para empaquetado final y envío a tiendas."
+        ]
+      }
+    }
+  ]
+}

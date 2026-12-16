@@ -1,0 +1,114 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ScreenshotGallery from './ScreenshotGallery.astro';
+import ChangelogSection from './ChangelogSection.astro';
+import { getDictionary, localePath, type Locale } from '../i18n';
+
+interface Props {
+  asset: CollectionEntry<'unityAssets'>;
+  locale: Locale;
+}
+
+const { asset, locale } = Astro.props;
+const t = getDictionary(locale);
+const data = asset.data;
+const currentPath = localePath(locale, `/assets/${data.slug}/`);
+const backHref = localePath(locale, '/assets/');
+---
+
+<BaseLayout
+  title={`${data.title} — ${t.meta.assetsTitle}`}
+  description={data.tagline[locale]}
+  locale={locale}
+  currentPath={currentPath}
+  ogImage={data.coverImage}
+>
+  <div class="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+    <a
+      href={backHref}
+      class="inline-flex min-h-10 items-center gap-2 rounded-md text-sm font-semibold text-mist-300 transition-colors hover:text-torch-300"
+    >
+      <span aria-hidden="true">&larr;</span>
+      <span>{t.assetsSection.heading}</span>
+    </a>
+
+    <section class="pixel-frame mt-5 rounded-2xl p-6 sm:p-8">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="rounded-full border border-torch-400/40 bg-night-950/90 px-3 py-0.5 font-pixel text-xs font-semibold text-torch-300">
+          {data.category[locale]}
+        </span>
+        <span class="rounded border border-white/15 bg-night-950/80 px-2.5 py-0.5 text-xs text-mist-300">
+          {t.assetsSection.unityVersion} {data.unityVersion}
+        </span>
+      </div>
+
+      <h1 class="mt-4 font-pixel text-4xl font-bold text-mist-100">{data.title}</h1>
+      <p class="mt-2 font-pixel text-lg text-torch-300">{data.tagline[locale]}</p>
+      <p class="mt-4 text-sm leading-relaxed text-mist-300 sm:text-base">{data.description[locale]}</p>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        {
+          data.links.assetStore && (
+            <a
+              href={data.links.assetStore}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-torch-500 px-4 py-2 font-pixel text-sm font-bold text-night-950 hover:bg-torch-400"
+            >
+              Unity Asset Store &#8599;
+            </a>
+          )
+        }
+        {
+          data.links.github && (
+            <a
+              href={data.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/20 bg-night-950 px-4 py-2 font-pixel text-sm font-semibold text-mist-100 hover:border-torch-400/50"
+            >
+              GitHub &#8599;
+            </a>
+          )
+        }
+        {
+          data.links.docs && (
+            <a
+              href={data.links.docs}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/20 bg-night-950 px-4 py-2 font-pixel text-sm font-semibold text-mist-100 hover:border-torch-400/50"
+            >
+              Docs &#8599;
+            </a>
+          )
+        }
+      </div>
+    </section>
+
+    <div class="mt-8 space-y-10">
+      {
+        data.screenshots.length > 0 && (
+          <ScreenshotGallery screenshots={data.screenshots} title={data.title} locale={locale} />
+        )
+      }
+
+      <section class="pixel-frame rounded-2xl p-6 sm:p-8">
+        <h2 class="font-pixel text-2xl font-bold text-mist-100">{t.assetsSection.featuresTitle}</h2>
+        <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {
+            data.features[locale].map((feature) => (
+              <li class="flex items-start gap-2.5 rounded-lg border border-white/10 bg-night-950/65 px-4 py-3 text-sm text-mist-200">
+                <span class="mt-1.5 h-2 w-2 shrink-0 bg-torch-400" aria-hidden="true" />
+                <span>{feature}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <ChangelogSection title={t.assetsSection.changelogTitle} entries={data.changelog} locale={locale} />
+    </div>
+  </div>
+</BaseLayout>

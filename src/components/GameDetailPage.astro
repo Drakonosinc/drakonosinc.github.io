@@ -1,0 +1,141 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StoreBadges from './StoreBadges.astro';
+import TrailerEmbed from './TrailerEmbed.astro';
+import ScreenshotGallery from './ScreenshotGallery.astro';
+import ChangelogSection from './ChangelogSection.astro';
+import { getDictionary, localePath, type Locale } from '../i18n';
+
+interface Props {
+  game: CollectionEntry<'games'>;
+  locale: Locale;
+}
+
+const { game, locale } = Astro.props;
+const t = getDictionary(locale);
+const data = game.data;
+const currentPath = localePath(locale, `/games/${data.slug}/`);
+const backHref = `${localePath(locale, '/')}#games`;
+const privacyHref = localePath(locale, '/privacy-policy/');
+---
+
+<BaseLayout
+  title={`${data.title} — ${t.meta.siteName}`}
+  description={data.summary[locale]}
+  locale={locale}
+  currentPath={currentPath}
+  ogImage={data.coverImage}
+>
+  <div class="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
+    <a
+      href={backHref}
+      class="inline-flex min-h-10 items-center gap-2 rounded-md text-sm font-semibold text-mist-300 transition-colors hover:text-torch-300"
+    >
+      <span aria-hidden="true">&larr;</span>
+      <span>{t.games.backToGames}</span>
+    </a>
+
+    <!-- Hero Card for Game -->
+    <section class="pixel-frame mt-5 overflow-hidden rounded-2xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <div class="relative aspect-16/10 overflow-hidden border-b border-white/10 bg-night-950 lg:col-span-6 lg:aspect-auto lg:border-r lg:border-b-0">
+          <img
+            src={data.coverImage}
+            alt={data.title}
+            width="800"
+            height="500"
+            fetchpriority="high"
+            class="pixel-art h-full w-full object-cover"
+          />
+          <div
+            aria-hidden="true"
+            class="absolute inset-0 bg-gradient-to-t from-night-950/60 via-transparent to-transparent"
+          ></div>
+        </div>
+
+        <div class="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span
+                class:list={[
+                  'rounded-full border px-3 py-0.5 font-pixel text-xs font-semibold',
+                  data.status === 'released'
+                    ? 'border-emerald-400/40 bg-emerald-950/80 text-emerald-300'
+                    : 'border-torch-400/40 bg-night-950/90 text-torch-300',
+                ]}
+              >
+                {t.games.status[data.status]}
+              </span>
+              {
+                data.platforms.map((platform) => (
+                  <span class="rounded border border-white/15 bg-night-950/80 px-2.5 py-0.5 text-xs font-medium text-mist-300">
+                    {t.games.platforms[platform]}
+                  </span>
+                ))
+              }
+            </div>
+
+            <h1 class="mt-4 font-pixel text-4xl font-bold tracking-tight text-mist-100 sm:text-5xl">
+              {data.title}
+            </h1>
+            <p class="mt-2 font-pixel text-base text-torch-300 sm:text-lg">
+              {data.tagline[locale]}
+            </p>
+            <p class="mt-4 text-sm leading-relaxed text-mist-300 sm:text-base">
+              {data.description[locale]}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="mt-8 space-y-10">
+      <StoreBadges storeLinks={data.storeLinks} platforms={data.platforms} locale={locale} />
+
+      <TrailerEmbed trailerUrl={data.trailerUrl} title={data.title} locale={locale} />
+
+      <ScreenshotGallery
+        screenshots={data.screenshots}
+        coverImage={data.coverImage}
+        title={data.title}
+        locale={locale}
+      />
+
+      <!-- Features -->
+      <section aria-labelledby="features-heading" class="pixel-frame rounded-2xl p-6 sm:p-8">
+        <h2 id="features-heading" class="font-pixel text-2xl font-bold text-mist-100">
+          {t.games.detail.featuresTitle}
+        </h2>
+        <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {
+            data.features[locale].map((feature) => (
+              <li class="flex items-start gap-2.5 rounded-lg border border-white/10 bg-night-950/65 px-4 py-3 text-sm text-mist-200">
+                <span class="mt-1.5 h-2 w-2 shrink-0 bg-torch-400" aria-hidden="true" />
+                <span>{feature}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <ChangelogSection title={t.games.detail.changelogTitle} entries={data.changelog} locale={locale} />
+
+      <!-- Legal & Support Link -->
+      <section class="pixel-frame rounded-2xl p-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+        <div>
+          <h2 class="font-pixel text-xl font-bold text-mist-100">{t.games.detail.legalTitle}</h2>
+          <p class="mt-1 text-sm text-mist-300">{t.games.detail.legalBody}</p>
+        </div>
+        <div class="mt-4 shrink-0 sm:mt-0">
+          <a
+            href={privacyHref}
+            class="inline-flex min-h-11 items-center rounded-lg border border-torch-400/45 bg-night-950/90 px-4 py-2 font-pixel text-sm font-semibold text-torch-300 transition-colors hover:bg-torch-500 hover:text-night-950"
+          >
+            {t.games.detail.legalLink}
+          </a>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,78 @@
+---
+import { getDictionary, type Locale } from '../i18n';
+
+interface StoreLinks {
+  googlePlay?: string;
+  appStore?: string;
+  steam?: string;
+  itch?: string;
+}
+
+interface Props {
+  storeLinks: StoreLinks;
+  platforms: Array<'android' | 'ios' | 'pc'>;
+  locale: Locale;
+}
+
+const { storeLinks, platforms, locale } = Astro.props;
+const t = getDictionary(locale);
+
+const entries = [
+  {
+    key: 'googlePlay',
+    show: platforms.includes('android'),
+    label: t.games.detail.googlePlay,
+    href: storeLinks.googlePlay,
+  },
+  {
+    key: 'appStore',
+    show: platforms.includes('ios'),
+    label: t.games.detail.appStore,
+    href: storeLinks.appStore,
+  },
+  {
+    key: 'steam',
+    show: platforms.includes('pc') && Boolean(storeLinks.steam),
+    label: t.games.detail.steam,
+    href: storeLinks.steam,
+  },
+  {
+    key: 'itch',
+    show: platforms.includes('pc') && Boolean(storeLinks.itch),
+    label: t.games.detail.itch,
+    href: storeLinks.itch,
+  },
+].filter((entry) => entry.show);
+
+const hasLiveLink = entries.some((entry) => Boolean(entry.href));
+---
+
+<div class="pixel-frame rounded-xl p-5">
+  <h2 class="font-pixel text-lg font-bold text-mist-100">{t.games.detail.storeTitle}</h2>
+  {!hasLiveLink && <p class="mt-1.5 text-sm text-mist-300">{t.games.detail.storeSoonNote}</p>}
+
+  <div class="mt-4 flex flex-wrap gap-3">
+    {
+      entries.map((entry) =>
+        entry.href ? (
+          <a
+            href={entry.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-torch-500 px-4 py-2 font-pixel text-sm font-bold text-night-950 transition-colors hover:bg-torch-400"
+          >
+            <span>{entry.label}</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        ) : (
+          <span class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-white/15 bg-night-950/75 px-4 py-2 text-sm font-medium text-mist-300">
+            <span class="h-2 w-2 rounded-full bg-torch-400/80" aria-hidden="true"></span>
+            <span>
+              {entry.label} &middot; {t.games.detail.comingSoonStore}
+            </span>
+          </span>
+        ),
+      )
+    }
+  </div>
+</div>

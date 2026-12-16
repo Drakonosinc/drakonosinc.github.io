@@ -1,0 +1,56 @@
+{
+  "slug": "trivia-quiz",
+  "order": 4,
+  "featured": true,
+  "title": "Trivia Quiz",
+  "platforms": ["android", "ios"],
+  "status": "coming-soon",
+  "accentColor": "#fb7185",
+  "coverImage": "/images/games/trivia-quiz-cover.png",
+  "tagline": {
+    "en": "Fast-paced knowledge challenges across science, history, and pop culture.",
+    "es": "Desafíos ágiles de conocimiento en ciencia, historia y cultura general."
+  },
+  "summary": {
+    "en": "Fast-paced knowledge quiz featuring daily challenges, multiple curated categories, and full bilingual support.",
+    "es": "Quiz de conocimiento ágil con desafíos diarios, múltiples categorías cuidadas y soporte completo en español e inglés."
+  },
+  "description": {
+    "en": "Put your general knowledge to the test against the clock or play at your own pace. Featuring hundreds of curated questions natively written in both English and Spanish, streak multipliers, and daily challenge runs.",
+    "es": "Poné a prueba tu cultura general contrarreloj o jugá a tu ritmo. Incluye cientos de preguntas cuidadas y redactadas de forma nativa en español e inglés, multiplicadores de racha y desafíos diarios."
+  },
+  "features": {
+    "en": [
+      "Curated categories: Science, History, Geography, Arts & Tech",
+      "Daily Challenge mode with streak bonuses",
+      "Native English & Spanish question banks (not machine-cut)",
+      "Lifelines and optional rewarded extra hints",
+      "Responsive portrait UI built for one-handed mobile play"
+    ],
+    "es": [
+      "Categorías variadas: Ciencia, Historia, Geografía, Arte y Tecnología",
+      "Modo Desafío Diario con bonificaciones por racha",
+      "Bancos de preguntas redactados nativamente en español e inglés",
+      "Comodines y pistas extra opcionales mediante anuncios bonificados",
+      "Interfaz vertical responsiva pensada para jugar con una mano"
+    ]
+  },
+  "storeLinks": {},
+  "screenshots": [],
+  "changelog": [
+    {
+      "version": "v1.0.0 — Pre-release",
+      "date": "2026-12",
+      "notes": {
+        "en": [
+          "Bilingual question decks, daily challenge rotation, and score multipliers completed.",
+          "Privacy consent flow and store metadata prepared for release."
+        ],
+        "es": [
+          "Mazos de preguntas bilingües, rotación diaria y multiplicadores finalizados.",
+          "Flujo de consentimiento de privacidad y metadatos de tienda listos."
+        ]
+      }
+    }
+  ]
+}

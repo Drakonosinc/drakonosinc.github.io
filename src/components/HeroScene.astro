@@ -1,0 +1,154 @@
+---
+import { getDictionary, localePath, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const privacyHref = localePath(locale, '/privacy-policy/');
+
+const embers = [
+  { left: '72%', bottom: '28%', dur: '6.5s', delay: '0s', size: 'h-1.5 w-1.5 bg-torch-300' },
+  { left: '75%', bottom: '25%', dur: '7.4s', delay: '1.2s', size: 'h-1 w-1 bg-ember-400' },
+  { left: '79%', bottom: '30%', dur: '5.8s', delay: '2.1s', size: 'h-1.5 w-1.5 bg-torch-400' },
+  { left: '68%', bottom: '24%', dur: '8.2s', delay: '0.6s', size: 'h-1 w-1 bg-torch-300' },
+  { left: '74%', bottom: '32%', dur: '6.9s', delay: '3.0s', size: 'h-1 w-1 bg-ember-500' },
+  { left: '82%', bottom: '27%', dur: '7.6s', delay: '1.8s', size: 'h-1.5 w-1.5 bg-torch-300' },
+];
+
+const stars = [
+  { left: '54%', top: '14%', dur: '4.5s', delay: '0.2s' },
+  { left: '66%', top: '11%', dur: '5.5s', delay: '1.4s' },
+  { left: '77%', top: '19%', dur: '4.8s', delay: '0.9s' },
+  { left: '88%', top: '13%', dur: '6.2s', delay: '2.3s' },
+];
+---
+
+<section
+  id="hero-ambient"
+  class="hero-ambient relative overflow-hidden border-b border-white/10 bg-night-950"
+  data-motion="running"
+  aria-labelledby="studio-heading"
+>
+  <!-- Background Pixel-Art Scene -->
+  <div class="absolute inset-0">
+    <img
+      src="/images/hero-scene.png"
+      alt=""
+      aria-hidden="true"
+      width="1280"
+      height="720"
+      fetchpriority="high"
+      class="pixel-art h-full w-full object-cover object-[72%_center] sm:object-center"
+    />
+    <!-- Layered nocturnal scrim ensuring WCAG contrast on left/bottom text -->
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 bg-gradient-to-r from-night-950/95 via-night-950/75 to-night-950/25"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="absolute inset-0 bg-gradient-to-t from-night-950 via-transparent to-night-950/50"
+    ></div>
+  </div>
+
+  <!-- Subtle Compositor-Only Ambient Particles -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+    {
+      embers.map((ember) => (
+        <span
+          class:list={['ambient-ember absolute rounded-none', ember.size]}
+          style={`left:${ember.left};bottom:${ember.bottom};--ember-duration:${ember.dur};--ember-delay:${ember.delay};`}
+        />
+      ))
+    }
+    {
+      stars.map((star) => (
+        <span
+          class="ambient-star absolute h-1 w-1 bg-torch-300"
+          style={`left:${star.left};top:${star.top};--star-duration:${star.dur};--star-delay:${star.delay};`}
+        />
+      ))
+    }
+  </div>
+
+  <!-- Hero Foreground Content -->
+  <div class="relative mx-auto flex min-h-[440px] w-full max-w-6xl flex-col justify-end px-4 pt-16 pb-14 sm:min-h-[500px] sm:px-6 sm:py-20 lg:min-h-[540px] lg:py-24">
+    <div class="max-w-2xl">
+      <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-torch-400/35 bg-night-950/80 px-3.5 py-1.5 backdrop-blur-sm">
+        <span class="h-2 w-2 bg-torch-400 shadow-[0_0_8px_#fbbf24]" aria-hidden="true"></span>
+        <span class="font-pixel text-xs font-semibold tracking-wider text-torch-300 uppercase">
+          {t.hero.eyebrow}
+        </span>
+      </div>
+
+      <h1
+        id="studio-heading"
+        class="font-pixel text-4xl font-bold tracking-tight text-mist-100 drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)] sm:text-6xl"
+      >
+        Drakonos<span class="text-torch-400">inc</span>
+      </h1>
+
+      <p class="mt-4 max-w-xl text-base leading-relaxed text-mist-200 sm:text-lg">
+        {t.hero.subtitle}
+      </p>
+
+      <div class="mt-7 flex flex-wrap items-center gap-3.5">
+        <a
+          href="#games"
+          class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-torch-500 px-5 py-2.5 font-pixel text-base font-bold text-night-950 shadow-[0_0_24px_rgba(245,158,11,0.3)] transition-colors hover:bg-torch-400"
+        >
+          {t.hero.ctaPrimary}
+          <span aria-hidden="true">&darr;</span>
+        </a>
+        <a
+          href={privacyHref}
+          class="inline-flex min-h-11 items-center rounded-lg border border-white/20 bg-night-900/80 px-5 py-2.5 text-sm font-semibold text-mist-100 backdrop-blur-sm transition-colors hover:border-torch-400/50 hover:text-torch-300"
+        >
+          {t.hero.ctaSecondary}
+        </a>
+      </div>
+    </div>
+
+    <!-- WCAG 2.2.2 Pause/Play Control for Ambient Animation -->
+    <div class="mt-8 flex justify-end sm:mt-0 sm:pt-4">
+      <button
+        type="button"
+        id="hero-motion-toggle"
+        data-pause-label={t.hero.pauseMotion}
+        data-play-label={t.hero.playMotion}
+        class="inline-flex min-h-10 items-center gap-2 rounded-md border border-white/15 bg-night-950/80 px-3 py-1.5 text-xs font-medium text-mist-300 backdrop-blur-sm transition-colors hover:border-torch-400/45 hover:text-torch-300"
+      >
+        <span id="hero-motion-icon" aria-hidden="true">&#9646;&#9646;</span>
+        <span id="hero-motion-text">{t.hero.pauseMotion}</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const hero = document.getElementById('hero-ambient');
+    const btn = document.getElementById('hero-motion-toggle');
+    const icon = document.getElementById('hero-motion-icon');
+    const text = document.getElementById('hero-motion-text');
+    if (!hero || !btn || !icon || !text) return;
+
+    const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduceQuery.matches) {
+      hero.dataset.motion = 'paused';
+      btn.hidden = true;
+      return;
+    }
+
+    btn.addEventListener('click', () => {
+      const isPaused = hero.dataset.motion === 'paused';
+      const nextState = isPaused ? 'running' : 'paused';
+      hero.dataset.motion = nextState;
+      icon.innerHTML = nextState === 'paused' ? '&#9654;' : '&#9646;&#9646;';
+      text.textContent = nextState === 'paused' ? btn.dataset.playLabel : btn.dataset.pauseLabel;
+    });
+  })();
+</script>

@@ -1,0 +1,422 @@
+---
+import { type Locale } from '../i18n';
+
+interface Props {
+  initialLang?: Locale;
+  autoDetectBrowserLang?: boolean;
+}
+
+const { initialLang = 'en', autoDetectBrowserLang = false } = Astro.props;
+const startEs = initialLang === 'es';
+---
+
+<div class="mx-auto w-full max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+  <article class="pixel-frame rounded-2xl p-6 sm:p-10">
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
+      <span id="policy-lang-label" class="font-pixel text-sm tracking-wide text-mist-300">
+        Language / Idioma
+      </span>
+      <div class="inline-flex gap-2" role="group" aria-labelledby="policy-lang-label">
+        <button
+          type="button"
+          class="policy-lang-btn min-h-11 min-w-24 rounded-lg border border-white/15 bg-night-950 px-4 py-2 font-pixel text-sm font-semibold text-mist-200 transition-colors hover:border-torch-400/50 aria-pressed:border-torch-400 aria-pressed:bg-torch-500 aria-pressed:text-night-950"
+          data-lang="en"
+          aria-pressed={!startEs}
+        >
+          English
+        </button>
+        <button
+          type="button"
+          class="policy-lang-btn min-h-11 min-w-24 rounded-lg border border-white/15 bg-night-950 px-4 py-2 font-pixel text-sm font-semibold text-mist-200 transition-colors hover:border-torch-400/50 aria-pressed:border-torch-400 aria-pressed:bg-torch-500 aria-pressed:text-night-950"
+          data-lang="es"
+          aria-pressed={startEs}
+        >
+          Espa&ntilde;ol
+        </button>
+      </div>
+    </div>
+
+    <section id="policy-en" lang="en" aria-labelledby="policy-title-en" hidden={startEs} class="space-y-4 text-mist-200">
+      <h1 id="policy-title-en" class="font-pixel text-3xl font-bold text-mist-100 sm:text-4xl">
+        Privacy Policy
+      </h1>
+      <p class="text-sm text-mist-300">
+        <strong class="text-mist-100">Effective date:</strong> December 14, 2026 &middot;
+        <strong class="text-mist-100">Developer:</strong> Drakonosinc &middot;
+        <strong class="text-mist-100">Contact:</strong>{' '}
+        <a href="mailto:drakonosinc.dev@gmail.com" class="text-torch-300 underline underline-offset-4 hover:text-torch-400">
+          drakonosinc.dev@gmail.com
+        </a>
+      </p>
+
+      <p>
+        Drakonosinc (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;) develops and publishes mobile games and
+        applications (&ldquo;Apps&rdquo;), including <em>2048</em>, <em>Memory Arcade</em>, <em>Sudoku</em>,{' '}
+        <em>Trivia Quiz</em>, and future titles distributed through Google Play and the Apple App Store. This Privacy
+        Policy explains what information is processed when you use our Apps, how third-party services operate, and what
+        privacy choices you have.
+      </p>
+
+      <h2 class="pt-4 font-pixel text-2xl font-bold text-torch-300">1. Information We Collect Directly</h2>
+      <p>
+        We do not require you to create an account, and we do not operate our own backend servers to collect or store
+        personal information such as your name, email address, or phone number.
+      </p>
+      <p>
+        Game progress, high scores, unlocked themes, currency balances, language preferences, and settings are stored
+        locally on your device. If you email us directly at{' '}
+        <a href="mailto:drakonosinc.dev@gmail.com" class="text-torch-300 underline underline-offset-4 hover:text-torch-400">
+          drakonosinc.dev@gmail.com
+        </a>{' '}
+        for support, we will only use your email address and message contents to respond to your request.
+      </p>
+
+      <h2 class="pt-4 font-pixel text-2xl font-bold text-torch-300">2. Third-Party Services and Data Collection</h2>
+      <p>
+        Our Apps integrate trusted third-party SDKs to display advertisements, manage regional privacy consent, process
+        optional in-app purchases, and maintain technical stability. These providers may collect certain device and
+        usage data under their own privacy policies:
+      </p>
+
+      <h3 class="pt-2 font-pixel text-lg font-semibold text-mist-100">Google AdMob (Google Mobile Ads SDK)</h3>
+      <p>
+        We use Google AdMob to display interstitial ads and optional rewarded video ads. Depending on your region and
+        consent choices, AdMob and its advertising partners may process:
+      </p>
+      <ul class="list-disc space-y-1.5 pl-6 text-mist-300">
+        <li>Android Advertising ID (AAID) or other device identifiers</li>
+        <li>IP address and approximate (coarse) location derived from IP</li>
+        <li>Device model, operating system version, language, and app version</li>
+        <li>Ad interaction, impression, and performance diagnostics data</li>
+      </ul>
+      <p>
+        Learn more in Google&rsquo;s policies:{' '}
+        <a
+          href="https://policies.google.com/privacy"
+          rel="noopener noreferrer"
+          class="text-torch-300 underline underline-offset-4 hover:text-torch-400"
+        >
+          Google Privacy Policy
+        </a>{' '}
+        and{' '}
+        <a
+          href="https://policies.google.com/technologies/partner-sites"
+          rel="noopener noreferrer"
+          class="text-torch-300 underline underline-offset-4 hover:text-torch-400"
+        >
+          How Google uses information from sites or apps that use our services
+        </a>
+        .
+      </p>
+
+      <h3 class="pt-2 font-pixel text-lg font-semibold text-mist-100">Google User Messaging Platform (UMP)</h3>
+      <p>
+        For users in the European Economic Area (EEA), the United Kingdom, Switzerland, and applicable U.S. states, our
+        Apps use Google UMP to request and record your advertising consent preferences before initializing ads. You can
+        review, change, or withdraw your consent at any time using the <strong>Privacy Options</strong> button inside
+        each App&rsquo;s Settings menu (when available in your region).
+      </p>
+
+      <h3 class="pt-2 font-pixel text-lg font-semibold text-mist-100">Google Play Billing (In-App Purchases)</h3>
+      <p>
+        Some Apps offer optional one-time in-app purchases (such as <code class="rounded bg-night-950 px-1.5 py-0.5 text-torch-300">remove_ads</code> to disable interstitial advertising) powered by Google Play Billing and Unity In-App Purchasing. All payment details are processed exclusively by Google Play; Drakonosinc never receives or stores your credit card or billing credentials. Only purchase confirmation and entitlement state are stored locally to unlock your purchase and support purchase restoration. See the{' '}
+        <a
+          href="https://payments.google.com/payments/apis-secure/get_legal_document?ldo=0&ldt=privacynotice"
+          rel="noopener noreferrer"
+          class="text-torch-300 underline underline-offset-4 hover:text-torch-400"
+        >
+          Google Payments Privacy Notice
+        </a>
+        .
+      </p>
+
+      <h3 class="pt-2 font-pixel text-lg font-semibold text-mist-100">Unity Engine &amp; Technical Diagnostics</h3>
+      <p>
+        Our Apps are built with the Unity Engine, which may collect basic technical device specifications and
+        crash/diagnostic signals necessary for compatibility and stability. See the{' '}
+        <a
+          href="https://unity.com/legal/privacy-policy"
+          rel="noopener noreferrer"
+          class="text-torch-300 underline underline-offset-4 hover:text-torch-400"
+        >
+          Unity Privacy Policy
+        </a>
+        .
+      </p>
+
+      <h2 class="pt-4 font-pixel text-2xl font-bold text-torch-300">3. Children&rsquo;s Privacy</h2>
+      <p>
+        Our Apps are designed for a general audience and are not directed to children under the age of 13 (or the
+        minimum digital consent age applicable in your country, such as 13&ndash;16 in the EEA/UK). We do not knowingly
+        collect personal information from children. If you are a parent or guardian and believe your child has provided
+        personal data to us, please contact us at{' '}
+        <a href="mailto:drakonosinc.dev@gmail.com" class="text-torch-300 underline underline-offset-4 hover:text-torch-400">
+          drakonosinc.dev@gmail.com
+        </a>{' '}
+        so we can take appropriate action.
+      </p>
+
+      <h2 class="pt-4 font-pixel text-2xl font-bold text-torch-300">4. Your Choices, Opt-Out, and Data Deletion</h2>
+      <ul class="list-disc space-y-1.5 pl-6 text-mist-300">
+        <li>
+          <strong class="text-mist-100">Ad Consent Management:</strong> Open{' '}
+          <strong>Settings &gt; Privacy Options</strong> inside the App (available where required by law) to update or
+          revoke personalized advertising consent.
+        </li>
+        <li>
+          <strong class="text-mist-100">Reset or Delete Advertising ID:</strong> On Android, go to{' '}
+          <em>Settings &gt; Google &gt; Ads</em> (or <em>Privacy &gt; Ads</em>) to reset or delete your Advertising ID.
+        </li>
+        <li>
+          <strong class="text-mist-100">Delete Local App Data:</strong> You can delete all locally saved game progress
+          and settings at any time by clearing the App&rsquo;s storage in Android settings or uninstalling the App.
+        </li>
+        <li>
+          <strong class="text-mist-100">Support Emails:</strong> To request deletion of support correspondence you sent
+          us, email{' '}
+          <a href="mailto:drakonosinc.dev@gmail.com" class="text-torch-300 underline underline-offset-4 hover:text-torch-400">
+            drakonosinc.dev@gmail.com
+          </a>
+          .
+        </li>
+      </ul>
+
+      <h2 class="pt-4 font-pixel text-2xl font-bold text-torch-300">5. Changes to This Privacy Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time as we add new games, features, or comply with updated legal
+        requirements. Any changes will be posted on this page with an updated effective date.
+      </p>
+
+      <h2 class="pt-4 font-pixel text-2xl font-bold text-torch-300">6. Contact Us</h2>
+      <p>
+        If you have any questions about this Privacy Policy or our Apps, contact <strong>Drakonosinc</strong> at{' '}
+        <a href="mailto:drakonosinc.dev@gmail.com" class="text-torch-300 underline underline-offset-4 hover:text-torch-400">
+          drakonosinc.dev@gmail.com
+        </a>
+        .
+      </p>
+    </section>
+
+    <section id="policy-es" lang="es" aria-labelledby="policy-title-es" hidden={!startEs} class="space-y-4 text-mist-200">
+      <h1 id="policy-title-es" class="font-pixel text-3xl font-bold text-mist-100 sm:text-4xl">
+        Pol&iacute;tica de Privacidad
+      </h1>
+      <p class="text-sm text-mist-300">
+        <strong class="text-mist-100">Fecha de entrada en vigor:</strong> 14 de diciembre de 2026 &middot;
+        <strong class="text-mist-100">Desarrollador:</strong> Drakonosinc &middot;
+        <strong class="text-mist-100">Contacto:</strong>{' '}
+        <a href="mailto:drakonosinc.dev@gmail.com" class="text-torch-300 underline underline-offset-4 hover:text-torch-400">
+          drakonosinc.dev@gmail.com
+        </a>
+      </p>
+
+      <p>
+        Drakonosinc (&ldquo;nosotros&rdquo; o &ldquo;el estudio&rdquo;) desarrolla y publica juegos y aplicaciones
+        m&oacute;viles (&ldquo;Aplicaciones&rdquo;), incluyendo <em>2048</em>, <em>Memory Arcade</em>, <em>Sudoku</em>,{' '}
+        <em>Trivia Quiz</em> y futuros t&iacute;tulos distribuidos en Google Play y App Store. Esta Pol&iacute;tica de
+        Privacidad explica qu&eacute; datos se procesan al utilizar nuestras Aplicaciones, c&oacute;mo operan los
+        servicios de terceros y qu&eacute; opciones de control ten&eacute;s.
+      </p>
+
+      <h2 class="pt-4 font-pixel text-2xl font-bold text-torch-300">1. Informaci&oacute;n que recopilamos directamente</h2>
+      <p>
+        No exigimos crear una cuenta ni operamos servidores propios para recopilar o almacenar datos personales como tu
+        nombre, correo electr&oacute;nico o n&uacute;mero de tel&eacute;fono.
+      </p>
+      <p>
+        El progreso de las partidas, puntuaciones m&aacute;ximas, temas desbloqueados, monedas virtuales, idioma y
+        ajustes se guardan localmente en tu dispositivo. Si nos escrib&iacute;s por correo a{' '}
+        <a href="mailto:drakonosinc.dev@gmail.com" class="text-torch-300 underline underline-offset-4 hover:text-torch-400">
+          drakonosinc.dev@gmail.com
+        </a>{' '}
+        para soporte t&eacute;cnico, solo utilizaremos tu correo y el contenido del mensaje para responder tu consulta.
+      </p>
+
+      <h2 class="pt-4 font-pixel text-2xl font-bold text-torch-300">2. Servicios de terceros y recopilaci&oacute;n de datos</h2>
+      <p>
+        Nuestras Aplicaciones integran SDKs de terceros de confianza para mostrar anuncios, gestionar el consentimiento de
+        privacidad seg&uacute;n la regi&oacute;n, procesar compras integradas opcionales y garantizar la estabilidad
+        t&eacute;cnica. Estos proveedores pueden tratar ciertos datos del dispositivo y de uso conforme a sus propias
+        pol&iacute;ticas:
+      </p>
+
+      <h3 class="pt-2 font-pixel text-lg font-semibold text-mist-100">Google AdMob (Google Mobile Ads SDK)</h3>
+      <p>
+        Utilizamos Google AdMob para mostrar anuncios intersticiales y anuncios bonificados voluntarios (rewarded video).
+        Seg&uacute;n tu regi&oacute;n y tus preferencias de consentimiento, AdMob y sus socios publicitarios pueden
+        procesar:
+      </p>
+      <ul class="list-disc space-y-1.5 pl-6 text-mist-300">
+        <li>ID de publicidad de Android (Advertising ID) u otros identificadores del dispositivo</li>
+        <li>Direcci&oacute;n IP y ubicaci&oacute;n aproximada derivada de la IP</li>
+        <li>Modelo de dispositivo, versi&oacute;n del sistema operativo, idioma y versi&oacute;n de la aplicaci&oacute;n</li>
+        <li>Datos de interacci&oacute;n con anuncios, impresiones y diagn&oacute;sticos de rendimiento</li>
+      </ul>
+      <p>
+        M&aacute;s informaci&oacute;n en las pol&iacute;ticas de Google:{' '}
+        <a
+          href="https://policies.google.com/privacy"
+          rel="noopener noreferrer"
+          class="text-torch-300 underline underline-offset-4 hover:text-torch-400"
+        >
+          Pol&iacute;tica de Privacidad de Google
+        </a>{' '}
+        y{' '}
+        <a
+          href="https://policies.google.com/technologies/partner-sites"
+          rel="noopener noreferrer"
+          class="text-torch-300 underline underline-offset-4 hover:text-torch-400"
+        >
+          C&oacute;mo utiliza Google la informaci&oacute;n de sitios web o aplicaciones que usan nuestros servicios
+        </a>
+        .
+      </p>
+
+      <h3 class="pt-2 font-pixel text-lg font-semibold text-mist-100">Google User Messaging Platform (UMP)</h3>
+      <p>
+        Para usuarios del Espacio Econ&oacute;mico Europeo (EEE), Reino Unido, Suiza y estados aplicables de EE. UU.,
+        nuestras Aplicaciones utilizan Google UMP para solicitar y registrar tus preferencias de consentimiento
+        publicitario antes de inicializar los anuncios. Pod&eacute;s revisar, modificar o retirar tu consentimiento en
+        cualquier momento desde el bot&oacute;n <strong>Opciones de Privacidad</strong> en el men&uacute; de Ajustes de
+        cada Aplicaci&oacute;n (cuando aplique en tu regi&oacute;n).
+      </p>
+
+      <h3 class="pt-2 font-pixel text-lg font-semibold text-mist-100">Google Play Billing (Compras integradas / IAP)</h3>
+      <p>
+        Algunas Aplicaciones ofrecen compras integradas &uacute;nicas y opcionales (como{' '}
+        <code class="rounded bg-night-950 px-1.5 py-0.5 text-torch-300">remove_ads</code> para desactivar anuncios
+        intersticiales) mediante Google Play Billing y Unity In-App Purchasing. Todos los datos de pago son procesados
+        exclusivamente por Google Play; Drakonosinc nunca recibe ni almacena datos de tarjetas o medios de pago. Solo se
+        guarda localmente el estado de la compra para habilitar el beneficio y permitir restaurar compras. Consult&aacute;
+        el{' '}
+        <a
+          href="https://payments.google.com/payments/apis-secure/get_legal_document?ldo=0&ldt=privacynotice"
+          rel="noopener noreferrer"
+          class="text-torch-300 underline underline-offset-4 hover:text-torch-400"
+        >
+          Aviso de Privacidad de Google Payments
+        </a>
+        .
+      </p>
+
+      <h3 class="pt-2 font-pixel text-lg font-semibold text-mist-100">Unity Engine y diagn&oacute;sticos t&eacute;cnicos</h3>
+      <p>
+        Nuestras Aplicaciones est&aacute;n desarrolladas con Unity Engine, que puede recopilar especificaciones
+        t&eacute;cnicas b&aacute;sicas del dispositivo y se&ntilde;ales de fallos/diagn&oacute;stico necesarias para
+        la compatibilidad y estabilidad. Consult&aacute; la{' '}
+        <a
+          href="https://unity.com/legal/privacy-policy"
+          rel="noopener noreferrer"
+          class="text-torch-300 underline underline-offset-4 hover:text-torch-400"
+        >
+          Pol&iacute;tica de Privacidad de Unity
+        </a>
+        .
+      </p>
+
+      <h2 class="pt-4 font-pixel text-2xl font-bold text-torch-300">3. Privacidad de menores</h2>
+      <p>
+        Nuestras Aplicaciones est&aacute;n pensadas para p&uacute;blico general y no est&aacute;n dirigidas a menores de
+        13 a&ntilde;os (ni por debajo de la edad m&iacute;nima de consentimiento digital aplicable en tu pa&iacute;s,
+        como 13 a 16 a&ntilde;os en el EEE/Reino Unido). No recopilamos intencionalmente datos personales de menores. Si
+        sos madre, padre o tutor y cre&eacute;s que un menor nos proporcion&oacute; datos personales, escribinos a{' '}
+        <a href="mailto:drakonosinc.dev@gmail.com" class="text-torch-300 underline underline-offset-4 hover:text-torch-400">
+          drakonosinc.dev@gmail.com
+        </a>{' '}
+        para tomar las medidas correspondientes.
+      </p>
+
+      <h2 class="pt-4 font-pixel text-2xl font-bold text-torch-300">
+        4. Tus derechos, exclusi&oacute;n voluntaria y eliminaci&oacute;n de datos
+      </h2>
+      <ul class="list-disc space-y-1.5 pl-6 text-mist-300">
+        <li>
+          <strong class="text-mist-100">Gesti&oacute;n de consentimiento de anuncios:</strong> Ingres&aacute; a{' '}
+          <strong>Ajustes &gt; Opciones de Privacidad</strong> dentro de la Aplicaci&oacute;n (cuando corresponda por
+          normativa regional) para modificar o revocar el consentimiento de publicidad personalizada.
+        </li>
+        <li>
+          <strong class="text-mist-100">Restablecer o eliminar el ID de publicidad:</strong> En Android, pod&eacute;s ir
+          a <em>Ajustes &gt; Google &gt; Anuncios</em> (o <em>Privacidad &gt; Anuncios</em>) para restablecer o eliminar
+          tu ID de publicidad.
+        </li>
+        <li>
+          <strong class="text-mist-100">Eliminar datos locales:</strong> Pod&eacute;s borrar todo el progreso y ajustes
+          guardados localmente en cualquier momento borrando el almacenamiento de la Aplicaci&oacute;n en los ajustes de
+          Android o desinstal&aacute;ndola.
+        </li>
+        <li>
+          <strong class="text-mist-100">Correos de soporte:</strong> Para solicitar la eliminaci&oacute;n de correos de
+          soporte que nos hayas enviado, escrib&iacute; a{' '}
+          <a href="mailto:drakonosinc.dev@gmail.com" class="text-torch-300 underline underline-offset-4 hover:text-torch-400">
+            drakonosinc.dev@gmail.com
+          </a>
+          .
+        </li>
+      </ul>
+
+      <h2 class="pt-4 font-pixel text-2xl font-bold text-torch-300">5. Cambios en esta Pol&iacute;tica de Privacidad</h2>
+      <p>
+        Podemos actualizar esta Pol&iacute;tica de Privacidad peri&oacute;dicamente a medida que sumemos nuevos juegos,
+        funciones o cambios normativos. Cualquier actualizaci&oacute;n se publicar&aacute; en esta p&aacute;gina con su
+        nueva fecha de entrada en vigor.
+      </p>
+
+      <h2 class="pt-4 font-pixel text-2xl font-bold text-torch-300">6. Contacto</h2>
+      <p>
+        Si ten&eacute;s preguntas sobre esta Pol&iacute;tica de Privacidad o sobre nuestras Aplicaciones, contact&aacute; a{' '}
+        <strong>Drakonosinc</strong> en{' '}
+        <a href="mailto:drakonosinc.dev@gmail.com" class="text-torch-300 underline underline-offset-4 hover:text-torch-400">
+          drakonosinc.dev@gmail.com
+        </a>
+        .
+      </p>
+    </section>
+  </article>
+</div>
+
+<script is:inline define:vars={{ initialLang, autoDetectBrowserLang }}>
+  (() => {
+    const buttons = document.querySelectorAll('.policy-lang-btn[data-lang]');
+    const sections = {
+      en: document.getElementById('policy-en'),
+      es: document.getElementById('policy-es'),
+    };
+    const titles = {
+      en: 'Privacy Policy | Drakonosinc',
+      es: 'Política de Privacidad | Drakonosinc',
+    };
+
+    function applyButtonStyles(active) {
+      buttons.forEach((btn) => {
+        const isCurrent = btn.dataset.lang === active;
+        btn.setAttribute('aria-pressed', String(isCurrent));
+      });
+    }
+
+    function setLanguage(lang) {
+      const active = lang === 'es' ? 'es' : 'en';
+      if (sections.en) sections.en.hidden = active !== 'en';
+      if (sections.es) sections.es.hidden = active !== 'es';
+      document.documentElement.lang = active;
+      document.title = titles[active];
+      applyButtonStyles(active);
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setLanguage(btn.dataset.lang);
+      });
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const paramLang = params.get('lang');
+    if (paramLang === 'es' || paramLang === 'en') {
+      setLanguage(paramLang);
+    } else if (autoDetectBrowserLang && (navigator.language || '').toLowerCase().startsWith('es')) {
+      setLanguage('es');
+    } else {
+      applyButtonStyles(initialLang);
+    }
+  })();
+</script>

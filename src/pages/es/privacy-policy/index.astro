@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PrivacyPolicyContent from '../../../components/PrivacyPolicyContent.astro';
+import { getDictionary, localePath } from '../../../i18n';
+
+const locale = 'es';
+const t = getDictionary(locale);
+const currentPath = localePath(locale, '/privacy-policy/');
+---
+
+<BaseLayout
+  title={t.meta.privacyTitle}
+  description={t.meta.privacyDescription}
+  locale={locale}
+  currentPath={currentPath}
+>
+  <PrivacyPolicyContent initialLang="es" autoDetectBrowserLang={false} />
+</BaseLayout>

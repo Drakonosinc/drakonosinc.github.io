@@ -1,0 +1,58 @@
+{
+  "slug": "2048",
+  "order": 1,
+  "featured": true,
+  "title": "2048",
+  "platforms": ["android", "ios"],
+  "status": "coming-soon",
+  "accentColor": "#f59e0b",
+  "coverImage": "/images/games/2048-cover.png",
+  "tagline": {
+    "en": "Tactile sliding number puzzle forged for smooth mobile play.",
+    "es": "Clásico puzle numérico deslizante forjado para jugar con fluidez en móvil."
+  },
+  "summary": {
+    "en": "Classic sliding number puzzle with silky-smooth tile animations, multiple visual themes, and instant undo support.",
+    "es": "El clásico puzle numérico con animaciones fluidas, múltiples temas visuales y deshacer jugadas al instante."
+  },
+  "description": {
+    "en": "Slide, merge, and plan your chain reactions toward the 2048 tile and beyond. Designed for distraction-free mobile sessions with responsive swipe physics, unlockable palettes, and local progress saving.",
+    "es": "Deslizá, combiná y planificá tus reacciones en cadena hasta llegar a la ficha 2048 y seguir superando tu récord. Pensado para partidas móviles ágiles con gestos responsivos, paletas desbloqueables y guardado local."
+  },
+  "features": {
+    "en": [
+      "Silky 60 FPS tile sliding and merge animations",
+      "Multiple curated color themes tailored for day and night play",
+      "Smart undo history and endless mode past 2048",
+      "100% offline play with local high-score tracking",
+      "Optional one-time ad removal via Google Play / App Store"
+    ],
+    "es": [
+      "Animaciones fluidas a 60 FPS al deslizar y fusionar fichas",
+      "Múltiples temas visuales pensados para jugar de día o de noche",
+      "Deshacer inteligente y modo infinito más allá del 2048",
+      "Juego 100% sin conexión con guardado local de récords",
+      "Opción de compra única para quitar anuncios"
+    ]
+  },
+  "storeLinks": {},
+  "screenshots": [],
+  "changelog": [
+    {
+      "version": "v1.0.0 — Pre-release",
+      "date": "2026-12",
+      "notes": {
+        "en": [
+          "Core 4x4 puzzle board, undo support, and swipe input tuning finalized.",
+          "Integrated Google UMP privacy consent and optional remove_ads support.",
+          "Preparing final store listing for Google Play and Apple App Store."
+        ],
+        "es": [
+          "Tablero 4x4 principal, historial de deshacer y ajuste fino de gestos finalizados.",
+          "Integración de consentimiento Google UMP y compra opcional sin anuncios.",
+          "Preparando la ficha final para publicación en Google Play y App Store."
+        ]
+      }
+    }
+  ]
+}

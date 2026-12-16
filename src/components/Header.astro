@@ -1,0 +1,122 @@
+---
+import BrandMark from './BrandMark.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import { getDictionary, localePath, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+}
+
+const { locale, currentPath } = Astro.props;
+const t = getDictionary(locale);
+
+const homeHref = localePath(locale, '/');
+const privacyHref = localePath(locale, '/privacy-policy/');
+const navItems = [
+  { label: t.nav.games, href: `${homeHref}#games` },
+  { label: t.nav.studio, href: `${homeHref}#studio` },
+  { label: t.nav.privacy, href: privacyHref },
+  { label: t.nav.contact, href: `${homeHref}#contact` },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-white/10 bg-night-950/85 backdrop-blur-md">
+  <div class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a href={homeHref} class="inline-flex min-h-11 items-center rounded-md focus-visible:outline-offset-4">
+      <BrandMark size={32} />
+    </a>
+
+    <div class="hidden items-center gap-6 md:flex">
+      <nav aria-label="Primary">
+        <ul class="flex items-center gap-1">
+          {
+            navItems.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-mist-300 transition-colors hover:bg-white/5 hover:text-torch-300"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <LanguageSwitcher locale={locale} currentPath={currentPath} label={t.nav.languageLabel} />
+    </div>
+
+    <div class="flex items-center gap-2 md:hidden">
+      <LanguageSwitcher locale={locale} currentPath={currentPath} label={t.nav.languageLabel} />
+      <button
+        type="button"
+        id="mobile-nav-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav-panel"
+        aria-label={t.nav.menuOpen}
+        data-open-label={t.nav.menuOpen}
+        data-close-label={t.nav.menuClose}
+        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-white/15 bg-night-900/90 text-mist-100 transition-colors hover:border-torch-400/50 hover:text-torch-300"
+      >
+        <svg id="mobile-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="square" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg id="mobile-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="hidden">
+          <path stroke-linecap="square" d="M6 6l12 12M18 6l-12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-nav-panel"
+    aria-label="Mobile Primary"
+    hidden
+    class="border-t border-white/10 bg-night-950/95 px-4 py-3 md:hidden"
+  >
+    <ul class="flex flex-col gap-1">
+      {
+        navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="mobile-nav-link flex min-h-11 items-center rounded-lg px-3 text-base font-medium text-mist-200 transition-colors hover:bg-white/5 hover:text-torch-300"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<script is:inline>
+  (() => {
+    const toggle = document.getElementById('mobile-nav-toggle');
+    const panel = document.getElementById('mobile-nav-panel');
+    const openIcon = document.getElementById('mobile-icon-open');
+    const closeIcon = document.getElementById('mobile-icon-close');
+    if (!toggle || !panel) return;
+
+    function setOpen(next) {
+      panel.hidden = !next;
+      toggle.setAttribute('aria-expanded', String(next));
+      toggle.setAttribute('aria-label', next ? toggle.dataset.closeLabel : toggle.dataset.openLabel);
+      if (openIcon && closeIcon) {
+        openIcon.classList.toggle('hidden', next);
+        closeIcon.classList.toggle('hidden', !next);
+      }
+    }
+
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      setOpen(!expanded);
+    });
+
+    panel.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+  })();
+</script>

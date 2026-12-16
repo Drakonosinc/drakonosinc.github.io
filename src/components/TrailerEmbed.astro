@@ -1,0 +1,70 @@
+---
+import { getDictionary, type Locale } from '../i18n';
+
+interface Props {
+  trailerUrl?: string;
+  title: string;
+  locale: Locale;
+}
+
+const { trailerUrl, title, locale } = Astro.props;
+const t = getDictionary(locale);
+
+function getYouTubeEmbedUrl(url?: string): string | null {
+  if (!url) return null;
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname.includes('youtu.be')) {
+      const id = parsed.pathname.replace(/^\//, '');
+      return id ? `https://www.youtube-nocookie.com/embed/${id}` : null;
+    }
+    if (parsed.hostname.includes('youtube.com')) {
+      if (parsed.pathname.startsWith('/embed/')) {
+        return `https://www.youtube-nocookie.com${parsed.pathname}`;
+      }
+      const id = parsed.searchParams.get('v');
+      return id ? `https://www.youtube-nocookie.com/embed/${id}` : null;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+const embedUrl = getYouTubeEmbedUrl(trailerUrl);
+---
+
+<section aria-labelledby="trailer-heading">
+  <h2 id="trailer-heading" class="font-pixel text-2xl font-bold text-mist-100">
+    {t.games.detail.trailerTitle}
+  </h2>
+
+  {
+    embedUrl ? (
+      <div class="pixel-frame mt-4 aspect-video overflow-hidden rounded-xl bg-night-950">
+        <iframe
+          src={embedUrl}
+          title={`${title} — ${t.games.detail.trailerTitle}`}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          class="h-full w-full border-0"
+        />
+      </div>
+    ) : (
+      <div class="pixel-frame mt-4 flex flex-col items-start gap-2 rounded-xl px-5 py-5 sm:flex-row sm:items-center sm:gap-4">
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-torch-400/30 bg-night-950 font-pixel text-lg text-torch-300" aria-hidden="true">
+          &#9654;
+        </div>
+        <div>
+          <p class="font-pixel text-base font-semibold text-mist-100">
+            {t.games.detail.trailerPlaceholderTitle}
+          </p>
+          <p class="mt-0.5 text-sm text-mist-300">
+            {t.games.detail.trailerPlaceholderBody}
+          </p>
+        </div>
+      </div>
+    )
+  }
+</section>

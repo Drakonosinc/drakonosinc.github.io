@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Pixelify Sans", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-night-950: #070b14;
+  --color-night-900: #0c1220;
+  --color-night-850: #11192c;
+  --color-night-800: #18233a;
+  --color-night-700: #253454;
+
+  --color-torch-300: #fcd34d;
+  --color-torch-400: #fbbf24;
+  --color-torch-500: #f59e0b;
+  --color-torch-600: #d97706;
+
+  --color-ember-400: #fb7185;
+  --color-ember-500: #e11d48;
+
+  --color-mist-100: #f1f5f9;
+  --color-mist-200: #e2e8f0;
+  --color-mist-300: #cbd5e1;
+  --color-mist-400: #94a3b8;
+  --color-mist-500: #64748b;
+}
+
+:root {
+  color-scheme: dark;
+  accent-color: #f59e0b;
+  scrollbar-color: #334155 #070b14;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-night-950);
+    color: var(--color-mist-100);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-night-950);
+    color: var(--color-mist-100);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    flex: 1;
+  }
+
+  :where(a:any-link, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-torch-400);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+.pixel-art {
+  image-rendering: pixelated;
+}
+
+/* Refined stepped pixel border frame */
+.pixel-frame {
+  position: relative;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: linear-gradient(180deg, rgba(24, 35, 58, 0.72) 0%, rgba(12, 18, 32, 0.92) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 30px -12px rgba(0, 0, 0, 0.65);
+}
+
+.pixel-frame-interactive {
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.pixel-frame-interactive:hover {
+  border-color: rgba(251, 191, 36, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(251, 191, 36, 0.14),
+    0 16px 36px -14px rgba(245, 158, 11, 0.18);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pixel-frame-interactive:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Native <dialog> lightbox behavior per Modern Web Guidance */
+dialog[open] {
+  display: flex;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgba(4, 7, 15, 0.86);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Ambient Hero Motion — strictly compositor-only and opt-in */
+@keyframes ember-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.8);
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-14px, -78px, 0) scale(1.1);
+  }
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.ambient-ember,
+.ambient-star {
+  opacity: 0.35;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-ambient[data-motion="running"] .ambient-ember {
+    animation: ember-rise var(--ember-duration, 7s) linear var(--ember-delay, 0s) infinite;
+  }
+
+  .hero-ambient[data-motion="running"] .ambient-star {
+    animation: star-twinkle var(--star-duration, 5s) ease-in-out var(--star-delay, 0s) infinite;
+  }
+}
+
+.hero-ambient[data-motion="paused"] .ambient-ember,
+.hero-ambient[data-motion="paused"] .ambient-star {
+  animation-play-state: paused;
+}

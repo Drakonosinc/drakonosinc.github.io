@@ -1,0 +1,95 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroScene from './HeroScene.astro';
+import GamesShowcase from './GamesShowcase.astro';
+import UnityAssetsTeaser from './UnityAssetsTeaser.astro';
+import { getDictionary, localePath, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const currentPath = localePath(locale, '/');
+const privacyHref = localePath(locale, '/privacy-policy/');
+
+const games = await getCollection('games');
+const unityAssets = await getCollection('unityAssets');
+---
+
+<BaseLayout
+  title={t.meta.homeTitle}
+  description={t.meta.homeDescription}
+  locale={locale}
+  currentPath={currentPath}
+>
+  <HeroScene locale={locale} />
+
+  <GamesShowcase games={games} locale={locale} />
+
+  <UnityAssetsTeaser assets={unityAssets} locale={locale} />
+
+  <!-- Studio Philosophy & Contact -->
+  <section id="studio" aria-labelledby="studio-about-heading" class="scroll-mt-20 py-14">
+    <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <h2 id="studio-about-heading" class="font-pixel text-3xl font-bold tracking-tight text-mist-100 sm:text-4xl">
+          {t.studio.heading}
+        </h2>
+        <p class="mt-2.5 text-base text-mist-300">{t.studio.lead}</p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+        {
+          t.studio.pillars.map((pillar, index) => (
+            <div class="pixel-frame rounded-xl p-5">
+              <span class="font-pixel text-xs font-semibold tracking-wider text-torch-400">
+                0{index + 1}
+              </span>
+              <h3 class="mt-2 font-pixel text-xl font-bold text-mist-100">{pillar.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-mist-300">{pillar.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-heading" class="scroll-mt-20 pb-18 pt-4">
+    <div class="mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <div class="pixel-frame rounded-2xl p-6 sm:p-8">
+        <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div class="max-w-2xl">
+            <h2 id="contact-heading" class="font-pixel text-2xl font-bold text-mist-100 sm:text-3xl">
+              {t.contact.heading}
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-mist-300 sm:text-base">
+              {t.contact.body}
+            </p>
+            <p class="mt-3 text-xs text-mist-400 sm:text-sm">
+              {t.contact.privacyNotePrefix}{' '}
+              <a href={privacyHref} class="text-torch-300 underline underline-offset-4 hover:text-torch-400">
+                {t.contact.privacyNoteLink}
+              </a>
+              .
+            </p>
+          </div>
+
+          <div class="shrink-0">
+            <p class="mb-1.5 font-pixel text-xs tracking-wider text-mist-400 uppercase">
+              {t.contact.emailLabel}
+            </p>
+            <a
+              href="mailto:drakonosinc.dev@gmail.com"
+              class="inline-flex min-h-11 items-center rounded-lg border border-torch-400/45 bg-night-950/90 px-4 py-2.5 font-pixel text-sm font-semibold text-torch-300 transition-colors hover:bg-torch-500 hover:text-night-950 sm:text-base"
+            >
+              drakonosinc.dev@gmail.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

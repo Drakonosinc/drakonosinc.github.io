@@ -1,0 +1,56 @@
+{
+  "slug": "memory-arcade",
+  "order": 2,
+  "featured": true,
+  "title": "Memory Arcade",
+  "platforms": ["android", "ios"],
+  "status": "coming-soon",
+  "accentColor": "#38bdf8",
+  "coverImage": "/images/games/memory-arcade-cover.png",
+  "tagline": {
+    "en": "Six fast-paced cognitive mini-games in one arcade collection.",
+    "es": "Seis minijuegos cognitivos rápidos reunidos en una colección arcade."
+  },
+  "summary": {
+    "en": "Six cognitive mini-games designed to train visual memory, reaction speed, and pattern recognition.",
+    "es": "Seis minijuegos cognitivos diseñados para entrenar memoria visual, velocidad de reacción y reconocimiento de patrones."
+  },
+  "description": {
+    "en": "Sharpen your focus through quick, replayable rounds across six distinct memory and reflex challenges. Track personal bests per mode, earn stars to unlock visual themes, and jump back in anytime.",
+    "es": "Entrená tu concentración con rondas rápidas y rejugables en seis desafíos distintos de memoria y reflejos. Seguí tus récords por modo, ganá estrellas para desbloquear estilos y jugá en cualquier momento."
+  },
+  "features": {
+    "en": [
+      "Six unique mini-games testing recall, sequences, and speed",
+      "Progressive difficulty curves suited for quick 2-minute sessions",
+      "Clean visual cues with crisp audio-tactile feedback",
+      "Local statistics and personal best tracking per mode",
+      "Bilingual interface in English and Spanish"
+    ],
+    "es": [
+      "Seis minijuegos únicos que ponen a prueba memoria, secuencias y reflejos",
+      "Curvas de dificultad progresivas ideales para partidas cortas de 2 minutos",
+      "Señales visuales claras con respuesta táctil y sonora cuidada",
+      "Estadísticas y récords personales locales por cada modo",
+      "Interfaz bilingüe en español e inglés"
+    ]
+  },
+  "storeLinks": {},
+  "screenshots": [],
+  "changelog": [
+    {
+      "version": "v1.0.0 — Pre-release",
+      "date": "2026-12",
+      "notes": {
+        "en": [
+          "All six cognitive arcade modes polished for portrait mobile play.",
+          "Added regional privacy controls and offline score persistence."
+        ],
+        "es": [
+          "Los seis modos arcade cognitivos pulidos para jugar en vertical en móvil.",
+          "Controles regionales de privacidad y guardado local de puntuaciones."
+        ]
+      }
+    }
+  ]
+}
